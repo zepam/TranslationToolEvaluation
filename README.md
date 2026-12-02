@@ -18,6 +18,8 @@ This project builds and maintains a multilingual parallel corpus focused on publ
 
 The dataset is designed to support machine translation evaluation, low-resource language analysis, and multilingual NLP workflows where accuracy, terminology preservation, and placeholder handling are critical.
 
+Please note that is repo also contains different ideas for future work!
+
 ## Problem Context
 
 Emergency alerts must be translated quickly and accurately across many languages. In practice, translation quality can vary across language pairs and event domains (for example, wildfire, flood, evacuation). This project addresses that gap by:
