@@ -18,6 +18,8 @@ This project builds and maintains a multilingual parallel corpus focused on publ
 
 The dataset is designed to support machine translation evaluation, low-resource language analysis, and multilingual NLP workflows where accuracy, terminology preservation, and placeholder handling are critical.
 
+An interactive web example is available [here](https://zepam.github.io/TranslationToolEvaluation/).
+
 Please note that is repo also contains different ideas for future work!
 
 ## Problem Context
