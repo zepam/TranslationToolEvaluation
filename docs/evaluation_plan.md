@@ -12,12 +12,13 @@
 - If not, entire set can be used as test
   
 - Ensure each record includes:
-    - `source_text`
-    - `source_language`
-    - `reference_translation` (human)
-    - `translation_source` metadata
+  - `source_text`
+  - `source_language`
+  - `reference_translation` (human)
+- `translation_source` metadata
 
 ## 2) Baseline systems
+
   - Commercial APIs: Google Translate, DeepL, Azure Translator
   - Open-source models: NLLB, M2M-100, or mBART
 
@@ -26,19 +27,20 @@
 ## 3) Run Automatic MT Metrics
 
 - Possible metrics:
-    - sacreBLEU
-    - chrF / chrF++
-    - METEOR
-    - COMET
-    - BLEURT
-    - BERTScore
+- sacreBLEU
+- chrF / chrF++
+- METEOR
+- COMET
+- BLEURT
+- BERTScore
 - Report results per language and aggregated.
 - Document exact preprocessing/tokenizer name and version.
 
 ## 3b) Optional:
-  - Readability
-  - evaluate small sample. track errors by type and severity
-  - Translation error rate
+
+- Readability
+- evaluate small sample. track errors by type and severity
+- Translation error rate
 
 ## 3c) Optional: Run Domain-Aware Automatic Checks
 
@@ -51,9 +53,9 @@
 ## 5) Produce Summary Tables and Error Examples
 
 - Probable table columns:
-    - `#docs`, `#sentences`, `BLEU`, `chrF`, `COMET`, `Other Metrics`
-    - `placeholder_fidelity(%)`, `critical_term_preserve(%)`,
-    - `avg_tokens`, `vocab_size`
+  - `#docs`, `#sentences`, `BLEU`, `chrF`, `COMET`, `Other Metrics`
+  - `placeholder_fidelity(%)`, `critical_term_preserve(%)`,
+  - `avg_tokens`, `vocab_size`
 - Include representative failure examples per language and event type.
 - If optional analysis is done in Step 3, provide error category breakdowns (e.g., omitted action, mistranslated location, placeholder corruption) with examples.
 
@@ -62,8 +64,8 @@
 
 # Evaluate Translations from LLM Using Examples in Prompts   ![Status](https://img.shields.io/badge/status-pilot-yellow) 
 
-
 ## Overview
+
 Use a shared prompting protocol with k‑shot examples drawn from Event A (translated into the target language) to produce Event B alerts in that language. Primary evaluation: automatic (chrF, sentence-embedding similarity) + safety checks.
 
 ## Model choices & inference settings
@@ -79,11 +81,11 @@ Use a shared prompting protocol with k‑shot examples drawn from Event A (trans
 
 ## Experimental conditions (TENTATIVE. REVIEW!)
 
-  - k-shot: {0, 1, 3, 5}. A k-shot prompt includes k examples before asking the model to perform the target task.
-  - For example: 
-    - Use translated examples of Event A in LANG if available
-    - Fallback: use English examples (label condition "en_examples").
-    - If no examples exist for LANG, run zero-shot (k=0)
+- k-shot: {0, 1, 3, 5}. A k-shot prompt includes k examples before asking the model to perform the target task.
+- For example: 
+  - Use translated examples of Event A in LANG if available
+  - Fallback: use English examples (label condition "en_examples").
+  - If no examples exist for LANG, run zero-shot (k=0)
 
 ## Prompt template
 
@@ -125,7 +127,8 @@ k=2
 
 For each (LANG, Event B): generate ouputs for up to `M = min(N_gold_B, 10)` 
 Plan to generate outputs for each gold item or sample up to M=10 target items per language-event to limit cost while ensuring variety.
-  - If event translations are missing for LANG, include: English example and zero-shot.
+
+- If event translations are missing for LANG, include: English example and zero-shot.
 
 ## Runs
 
@@ -158,6 +161,7 @@ To avoid a tokenizer/representation bias toward high-resource languages, when tr
   - tokens_per_SOMETHING and average token counts to detect wrong script or transliteration
 
 ### Human evaluation
+
 Human evaluation can (probably) be skipped because the gold standards were evaluated by the source agency.
 
 ## Baselines and comparisons
@@ -180,6 +184,7 @@ Bring out your big statistical brain and see what works for this:
 ## Error analysis & qualitative tagging
 
 Tag sample failures with taxonomy:
+
 - Wrong event ({A, C, D} instead of B)
 - Hallucinated details (invented numbers/locations)
 - Missing numbers/location
@@ -192,13 +197,13 @@ For each language show representative examples and frequencies.
 ## Recommended parameters for the first pilot
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Pilot languages (higher resource) | English, Spanish, Simplified Chinese |
 | Pilot languages (lower resource) | TBD, TBD, TBD |
-| Source Events | ~10 common events (earthquake, flood, storm, wildfire, power outage, missing person, evacuation, shelter-in-place, boil-water, chemical spill) |
+| Source Events | ~10 common events (ex: earthquake, flood, storm, wildfire, power outage, missing person, evacuation, shelter-in-place, boil-water, chemical spill) |
 | Target Events | common event not included in source event text |
-| k values | 0, 2 |
-| Model | gpt-3.5-turbo, temperature=0.0 |
+| k values | TBD (maybe 0, 2) |
+| Model | TBD |
 | Items per (lang,event) | up to 10 (or all gold if ≤10) |
 
 <!-- 

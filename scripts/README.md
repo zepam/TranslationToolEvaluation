@@ -31,7 +31,6 @@ These scripts below are called by `analyze_all_data.py`. The default file source
 | `profile_of_data.py` | Computes dataset-wide stats, alignment, domain counts, and coverage. | JSON/JSONL files | CSV stats + summary JSON under `stats/` |
 | `profile_of_translations.py` | Builds per-language document/token/vocabulary statistics. | JSONL files + language mapping | `{origin}_data_profile.json` |
 
-
 ### Very specific scripts you probably won't use
 
 | File | Purpose | Typical input | Typical output |
