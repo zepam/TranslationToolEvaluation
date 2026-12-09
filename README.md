@@ -14,17 +14,15 @@
 
 ## Overview
 
-This project builds and maintains a multilingual parallel corpus focused on public safety and emergency communication. The repository contains data, metadata, scripts, and demo assets for creating structured translation resources from emergency alert content and producing analysis-ready outputs for research and evaluation.
+This project builds and maintains a multilingual parallel corpus focused on public safety and emergency communication. The repository contains data, (some) metadata, and scripts for creating structured translation resources from emergency alert content.
 
 The dataset is designed to support machine translation evaluation, low-resource language analysis, and multilingual NLP workflows where accuracy, terminology preservation, and placeholder handling are critical.
-
-An interactive web example is available [here](https://zepam.github.io/TranslationToolEvaluation/).
 
 Please note that is repo also contains different ideas for future work!
 
 ## Problem Context
 
-Emergency alerts must be translated quickly and accurately across many languages. In practice, translation quality can vary across language pairs and event domains (for example, wildfire, flood, evacuation). This project addresses that gap by:
+Emergency alerts must be translated quickly and accurately across many languages. In practice, translation quality can vary across language pairs and event domains (for example, wildfire, flood, evacuation). Speed of translation is affected by access to translators and pre-translated text. This project addresses that gap by:
 
 - consolidating multilingual alert content into consistent JSONL formats
 - preserving source/translation structure and placeholder tokens
@@ -44,10 +42,21 @@ Domain frequency outputs are available in [data/stats/domain_counts.csv](data/st
 
 ## Repository Components
 
-- Raw and processed data assets under [data](data)
-- Metadata and schema documentation under [metadata](metadata), including the [processed data schema](metadata/processed_data_schema.md)
-- Processing and reporting scripts under [scripts](scripts)
-- A web demo interface under [demo](demo)
+```
+root/
+├── data: raw and processed data assets
+│   ├── raw: data ready for processing
+│   ├── processed
+│   ├── archive: old files that I can't see to delete
+│   ├── stats
+│   ├── tables
+│   └── unprocessed: data as received
+├── metadata: metadata and schema documentation
+├── scripts: processing and reporting scripts
+├── demo: various demos of the data
+├── docs: current and future project ideas
+└── sandbox: testing out different ideas
+```
 
 The scripts support end-to-end workflows from CSV ingestion to JSONL conversion, tokenization/statistics profiling, and LaTeX table generation.
 
