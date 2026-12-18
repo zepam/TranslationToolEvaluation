@@ -4,6 +4,6 @@
     "workbench.editorAssociations": {
         "*.copilotmd": "vscode.markdown.preview.editor",
         "*.npy": "pydata.preview",
-        "file:/**/*.csv": "jupyter-data-wrangler"
+        "file:/**/*.csv": "default"
     }
 }
