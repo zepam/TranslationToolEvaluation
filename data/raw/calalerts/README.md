@@ -18,6 +18,7 @@ Updated Language Style Guide files were downloaded from the same site on 09 Dec 
 
 - The Cambodian style-guide file contains only an HTML error.
 - The Spanish hazard files use the misspelling `Spainish` in their filenames. Filenames have been changed to correctly spell `Spanish`.
+- ½ was converted to 1/2.
 
 ## Permissions
 
